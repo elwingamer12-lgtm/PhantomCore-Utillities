@@ -1,0 +1,6 @@
+discord.py
+aiohttp
+python-dotenv
+mcstatus
+asyncssh
+psycopg2-binary
