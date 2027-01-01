@@ -30,7 +30,7 @@ SFTP_KEY = os.getenv("MC_SFTP_KEY", "")        # path to a private SSH key file
 
 core = None  # the bot.py module, set by register()
 NAME_RE = re.compile(r"\.?\w{2,16}")           # leading dot = Bedrock players via Floodgate
-PREFIX = r"^\[\d\d:\d\d:\d\d(?: INFO\]|\] \[(?:Server thread|Async Chat Thread[^\]]*)/INFO\]): "
+PREFIX = r"^\[\d\d:\d\d:\d\d(?: INFO\]|\] \[[^\]]*/INFO\]): "
 LINE_RE = re.compile(PREFIX + r"(.*)$")
 CHAT_RE = re.compile(r"(?:\[Not Secure\] )?<(\.?\w{2,16})> (.*)")
 JOIN_RE = re.compile(r"(\.?\w{2,16}) (joined|left) the game")
@@ -46,6 +46,7 @@ SECRET_CMD = re.compile(r"^/(\S*:)?(login|l|register|reg|changepassword|changepw
 
 def parse_line(line):
     """Turn one log line into (kind, player, text), or None."""
+    line = re.sub(r"\x1b\[[0-9;]*m|§.", "", line)  # remove colour codes
     m = LINE_RE.match(line.rstrip("\r\n"))
     if not m:
         return None
@@ -251,6 +252,7 @@ async def mod_call(player, reason):
 
 async def follow(read_size, read_from):
     offset, buffer = await read_size(), b""  # start at the end: don't repost old lines
+    print("Log reader connected.", flush=True)
     while True:
         await asyncio.sleep(5)
         size = await read_size()
@@ -261,7 +263,14 @@ async def follow(read_size, read_from):
         data = await read_from(offset, min(size - offset, 200_000))
         offset += len(data)
         *full, buffer = (buffer + data).split(b"\n")
-        events = [e for line in full if (e := parse_line(line.decode(errors="replace")))]
+        events = []
+        for line in full:
+            text = line.decode(errors="replace")
+            event = parse_line(text)
+            if event:
+                events.append(event)
+            elif "<" in text:
+                print("Unrecognised chat line:", ascii(text), flush=True)
         try:
             await handle(events)
         except Exception as ex:
@@ -295,7 +304,7 @@ async def log_task():
                         return f.read(n)
                 await follow(size, read)
         except Exception as ex:
-            print("Can't read the server log, retrying in 30s:", repr(ex))
+            print("Can't read the server log, retrying in 30s:", repr(ex), flush=True)
             await asyncio.sleep(30)
 
 
