@@ -215,8 +215,14 @@ async def panel(method, path, **kwargs):
         async with core.bot.http_session.request(method, url, headers=headers,
                                                  timeout=aiohttp.ClientTimeout(total=15), **kwargs) as r:
             if r.status >= 300:
-                raise RuntimeError(f"The panel refused the request (error {r.status}). "
-                                   "Check the key and server ID. A 403 can also mean the host blocks bots.")
+                body = await r.text()
+                if r.headers.get("cf-mitigated") == "challenge" or "Just a moment" in body:
+                    why = "Cloudflare is blocking the bot before it reaches the panel. Your key wasn't checked."
+                elif "json" in r.content_type:
+                    why = "The panel itself said no: " + body[:300]
+                else:
+                    why = "The answer didn't come from the panel API: " + r.headers.get("server", "unknown server")
+                raise RuntimeError(f"Error {r.status}. {why}")
             if r.status == 204:
                 return None
             return await r.json(content_type=None)
