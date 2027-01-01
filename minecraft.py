@@ -26,6 +26,8 @@ SFTP_USER = os.getenv("MC_SFTP_USER", "")
 SFTP_PASSWORD = os.getenv("MC_SFTP_PASSWORD", "")
 PANEL_URL = os.getenv("MC_PANEL_URL") or "https://panel.play.hosting"
 
+SFTP_KEY = os.getenv("MC_SFTP_KEY", "")        # path to a private SSH key file
+
 core = None  # the bot.py module, set by register()
 NAME_RE = re.compile(r"\.?\w{2,16}")           # leading dot = Bedrock players via Floodgate
 PREFIX = r"^\[\d\d:\d\d:\d\d(?: INFO\]|\] \[(?:Server thread|Async Chat Thread[^\]]*)/INFO\]): "
@@ -273,7 +275,8 @@ async def log_task():
             if SFTP_HOST:
                 import asyncssh
                 async with asyncssh.connect(SFTP_HOST, port=SFTP_PORT, username=SFTP_USER,
-                                            password=SFTP_PASSWORD, known_hosts=None) as conn:
+                                            password=SFTP_PASSWORD or None,
+                                            client_keys=[SFTP_KEY] if SFTP_KEY else None, known_hosts=None) as conn:
                     async with conn.start_sftp_client() as sftp:
                         async def size():
                             return (await sftp.stat(LOG_PATH)).size
