@@ -6,6 +6,7 @@ import random
 import re
 import time
 
+import aiohttp
 import discord
 from discord import app_commands
 from discord.ext import tasks
@@ -24,6 +25,9 @@ SFTP_HOST = os.getenv("MC_SFTP_HOST", "")      # leave empty if the bot runs on 
 SFTP_PORT = int(os.getenv("MC_SFTP_PORT") or 22)
 SFTP_USER = os.getenv("MC_SFTP_USER", "")
 SFTP_PASSWORD = os.getenv("MC_SFTP_PASSWORD", "")
+PANEL_URL = (os.getenv("MC_PANEL_URL") or "").rstrip("/")  # https://panel.play.hosting
+PANEL_KEY = os.getenv("MC_PANEL_KEY", "")        # Client API key from your panel account
+PANEL_SERVER = os.getenv("MC_PANEL_SERVER", "")  # the short ID in the panel's server address
 
 core = None  # the bot.py module, set by register()
 NAME_RE = re.compile(r"\.?\w{2,16}")           # leading dot = Bedrock players via Floodgate
@@ -201,6 +205,25 @@ async def status_loop():
         print("Status check failed:", repr(ex))
 
 
+# ---------- panel (start the server) ----------
+async def panel(method, path, **kwargs):
+    if not (PANEL_URL and PANEL_KEY and PANEL_SERVER):
+        raise RuntimeError("Starting isn't set up. Fill in the MC_PANEL settings in .env.")
+    url = f"{PANEL_URL}/api/client/servers/{PANEL_SERVER}/{path}"
+    headers = {"Authorization": f"Bearer {PANEL_KEY}", "Accept": "application/json"}
+    try:
+        async with core.bot.http_session.request(method, url, headers=headers,
+                                                 timeout=aiohttp.ClientTimeout(total=15), **kwargs) as r:
+            if r.status >= 300:
+                raise RuntimeError(f"The panel refused the request (error {r.status}). "
+                                   "Check the key and server ID. A 403 can also mean the host blocks bots.")
+            if r.status == 204:
+                return None
+            return await r.json(content_type=None)
+    except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
+        raise RuntimeError("I couldn't get a proper answer from the panel.")
+
+
 # ---------- logs -> Discord ----------
 link_codes = {}   # code -> (discord user id, expiry)
 last_call = {}
@@ -354,6 +377,19 @@ async def server_status(i: discord.Interaction):
 async def server_players(i: discord.Interaction):
     await i.response.defer()
     await reply(i, "👥 Players", clean(await rcon("list")), private=False)
+
+
+@server_group.command(name="start", description="Start the server (staff)")
+@app_commands.checks.cooldown(1, 60, key=lambda i: i.guild_id)
+@allowed("staff")
+async def server_start(i: discord.Interaction):
+    await i.response.defer()
+    state = (await panel("GET", "resources"))["attributes"]["current_state"]
+    if state != "offline":
+        return await reply(i, "Nothing to start", f"The panel says the server is **{state}**.", "warn", False)
+    await panel("POST", "power", json={"signal": "start"})
+    await reply(i, "🚀 Starting the server", f"{i.user.mention} started it. This can take a few minutes. "
+                "The status channel updates when it's online.", "success", False)
 
 
 @app_commands.command(name="mc", description="Run a server console command")
