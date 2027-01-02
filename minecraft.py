@@ -105,8 +105,10 @@ async def rcon(command):
 
     try:
         return await asyncio.wait_for(run(), 8)
-    except (OSError, asyncio.TimeoutError, asyncio.IncompleteReadError):
-        raise RuntimeError("I couldn't reach the server. It may be asleep or offline.")
+    except (OSError, asyncio.TimeoutError, asyncio.IncompleteReadError) as ex:
+        print("RCON failed:", RCON_HOST, RCON_PORT, repr(ex), flush=True)
+        raise RuntimeError(f"I couldn't reach RCON at {RCON_HOST}:{RCON_PORT} ({type(ex).__name__}). "
+                           "The server may be asleep, or the address or port is wrong.")
 
 
 async def tellraw(target, text, color="white"):
