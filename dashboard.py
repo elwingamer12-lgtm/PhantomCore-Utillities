@@ -90,7 +90,37 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--
 .box{background:var(--surf);border:1px solid var(--line);border-top:5px solid var(--top);border-radius:14px;padding:34px 36px;max-width:380px;margin:20px}
 h1{font:700 28px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px}p{color:var(--mut);margin:0 0 22px}
 a{display:inline-block;background:#2f5bea;color:#fff;text-decoration:none;padding:11px 20px;border-radius:9px;font-weight:700}
-a:hover{background:#2447c4}a:focus-visible{outline:2px solid #2f5bea;outline-offset:3px}</style></head>
+a:hover{background:#2447c4}a:focus-visible{outline:2px solid #2f5bea;outline-offset:3px}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* block theme */
+:root,:root[data-theme=light]{--ink:#3b2a1e;--paper:#a9d3f5;--surf:#d4d4d4;--line:#9a9a9a;--txt:#1d1d1d;--mut:#444;--blue:#38761f;--blued:#2b5c17;--red:#951818;--grn:#2c7420;--inbg:#f3f3f3;--inbd:#555;--redbg:#c4c4c4;--hi:#fff;--lo:#4a4a4a;--top:#5d9c3c}
+:root[data-theme=dark]{--ink:#241a12;--paper:#141519;--surf:#2f3033;--line:#4c4d50;--txt:#f1f1f1;--mut:#c0c0c0;--blue:#3c8527;--blued:#479a30;--red:#ff9090;--grn:#7bda5f;--inbg:#101012;--inbd:#85868a;--redbg:#47484b;--hi:#707175;--lo:#0b0b0b}
+body{font-family:'Rubik',system-ui,sans-serif}
+h1,h3,.ph,.apphead b,.top b,.srv b{font-family:'Pixelify Sans',monospace!important;letter-spacing:0!important}
+*{border-radius:0!important}
+.panel,.box,#toast,#theme{border:4px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi)}
+.box{border-top:16px solid var(--top)}
+select,input,textarea{border:3px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+button,.box a{border:3px solid;border-color:#fff6 #0008 #0008 #fff6;background:var(--blue);color:#fff}
+button:active{border-color:#0008 #fff6 #fff6 #0008}
+button.red{background:var(--redbg);color:var(--red)}
+button.ghost{background:none;border-color:transparent;color:var(--mut)}
+#theme{background:var(--surf);color:var(--txt)}
+aside,.top{background:var(--ink);color:#f4eadf}
+.nav{border:3px solid;border-color:#fff3 #0008 #0008 #fff3;background:#6b6b6b;color:#fff}
+.nav:hover{background:#7d7d7d}.nav.on{background:var(--blue);border-color:#fff #fff #fff #fff}
+.grp,.foot,.srv small,.foot a{color:#e3d2c1}
+@media(min-width:821px){
+.app{flex-direction:column}
+aside{position:static;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:16px 150px 16px 24px;border-bottom:14px solid var(--top)}
+.srv{width:auto;margin:0 14px 0 0}
+.nav{width:auto;padding:7px 12px}
+.grp{display:none}
+.foot{margin:0 0 0 auto;gap:14px;padding:0}
+main{width:100%;margin:0 auto;padding:32px 24px 70px}
+}
+</style></head>
 <body><div class="box"><h1>Bot Dashboard</h1><p>Log in with Discord to manage the bot. Server admins only.</p>
 <a href="/login">Login with Discord</a></div></body></html>"""
 
@@ -167,6 +197,36 @@ main{padding:22px 16px 60px}
 .q{flex-wrap:wrap}.q span{flex:1 1 calc(100% - 40px)}.q button{margin-left:30px}.q button+button{margin-left:0}
 #theme{top:9px;right:12px}
 }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* block theme */
+:root,:root[data-theme=light]{--ink:#3b2a1e;--paper:#a9d3f5;--surf:#d4d4d4;--line:#9a9a9a;--txt:#1d1d1d;--mut:#444;--blue:#38761f;--blued:#2b5c17;--red:#951818;--grn:#2c7420;--inbg:#f3f3f3;--inbd:#555;--redbg:#c4c4c4;--hi:#fff;--lo:#4a4a4a;--top:#5d9c3c}
+:root[data-theme=dark]{--ink:#241a12;--paper:#141519;--surf:#2f3033;--line:#4c4d50;--txt:#f1f1f1;--mut:#c0c0c0;--blue:#3c8527;--blued:#479a30;--red:#ff9090;--grn:#7bda5f;--inbg:#101012;--inbd:#85868a;--redbg:#47484b;--hi:#707175;--lo:#0b0b0b}
+body{font-family:'Rubik',system-ui,sans-serif}
+h1,h3,.ph,.apphead b,.top b,.srv b{font-family:'Pixelify Sans',monospace!important;letter-spacing:0!important}
+*{border-radius:0!important}
+.panel,.box,#toast,#theme{border:4px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi)}
+.box{border-top:16px solid var(--top)}
+select,input,textarea{border:3px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+button,.box a{border:3px solid;border-color:#fff6 #0008 #0008 #fff6;background:var(--blue);color:#fff}
+button:active{border-color:#0008 #fff6 #fff6 #0008}
+button.red{background:var(--redbg);color:var(--red)}
+button.ghost{background:none;border-color:transparent;color:var(--mut)}
+#theme{background:var(--surf);color:var(--txt)}
+aside,.top{background:var(--ink);color:#f4eadf}
+.nav{border:3px solid;border-color:#fff3 #0008 #0008 #fff3;background:#6b6b6b;color:#fff}
+.nav:hover{background:#7d7d7d}.nav.on{background:var(--blue);border-color:#fff #fff #fff #fff}
+.grp,.foot,.srv small,.foot a{color:#e3d2c1}
+@media(min-width:821px){
+.app{flex-direction:column}
+aside{position:static;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:16px 150px 16px 24px;border-bottom:14px solid var(--top)}
+.srv{width:auto;margin:0 14px 0 0}
+.nav{width:auto;padding:7px 12px}
+.grp{display:none}
+.foot{margin:0 0 0 auto;gap:14px;padding:0}
+main{width:100%;margin:0 auto;padding:32px 24px 70px}
+}
 </style></head><body><button id="theme" type="button"></button><div id="root"></div><div id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s);let S=null,L=null,G=sessionStorage.getItem('g')||'',P=location.hash.slice(1)||'overview',tt;
@@ -191,9 +251,7 @@ go=id=>{P=id;location.hash=id;render();scrollTo(0,0)};
 const DESC={mod_logs:'Warns, kicks, bans and timeouts',member_logs:'Joins, leaves, role and nickname changes',message_logs:'Edited and deleted messages',
 server_logs:'Channel, role and voice changes',status:'Online, sleeping and offline posts',
 ticket_category:'The category where new tickets are created',ticket_logs:'Ticket opened and closed logs with transcripts',
-applications:'Where finished applications go for staff to review',mc_join:'Players joining and leaving',mc_chat:'Two-way chat and advancements',mc_death:'Death messages',
-mc_command:'Commands run in-game or from Discord',mc_modcall:'Players typing !staff in chat',
-whitelist:'Whitelist requests for staff to review'};
+applications:'Where finished applications go for staff to review'};
 function pick(label,key,list,cur,role,hint){
 const s=el('select',{ariaLabel:label,onchange:()=>act('/api/config',{key,value:s.value})},el('option',{value:'',textContent:'Not set'}));
 for(const c of list)s.append(el('option',{value:c.id,textContent:role?'@'+c.name:(c.kind==='category'?'Category: ':'#')+c.name,selected:c.id===cur}));
@@ -211,7 +269,7 @@ sel=(label,h,list,cur,role,multi)=>{const s=el('select',multi?{ariaLabel:label,m
 if(!multi)s.append(el('option',{value:'',textContent:'Not set'}));
 for(const c of list)s.append(el('option',{value:c.id,textContent:(role?'@':'#')+c.name,selected:multi?cur.includes(c.id):c.id===cur}));
 return [el('div',{class:'set'},el('div',{},el('b',{textContent:label}),hint(h)),s),s]};
-const NAV=[[0,[['overview','Overview']]],['Channels',[['logs','Logs'],['sessions','Server status'],['erlc','Minecraft logs']]],
+const NAV=[[0,[['overview','Overview']]],['Channels',[['logs','Logs'],['sessions','Server status']]],
 ['Community',[['roles','Roles'],['tickets','Tickets'],['apps','Applications']]],['Content',[['messages','Messages'],['announce','Announcements'],['welcome','Welcome'],['responses','Auto replies']]],
 ['Engagement',[['leveling','Leveling'],['starboard','Starboard'],['stickies','Sticky messages'],['schedules','Scheduled posts']]],
 ['Moderation',[['members','Members'],['automod','AutoMod'],['warns','Warnings']]]];
@@ -225,13 +283,12 @@ el('p',{textContent:plural(st.members,'member')+', '+plural(st.apps,'application
 plural(st.warnings,'warning')+'.'}))),
 panel('Setup checklist',chk('Staff and session roles',(S.config.staff_role?1:0)+(S.config.session_role?1:0),2,'roles'),
 chk('Log channels',n(['mod_logs','member_logs','message_logs','server_logs']),4,'logs'),
-chk('Server status',n(['status']),1,'sessions'),chk('Minecraft channels',n(['mc_join','mc_chat','mc_death','mc_command','mc_modcall','whitelist']),6,'erlc'),
+chk('Server status',n(['status']),1,'sessions'),
 chk('Tickets',n(['ticket_category','ticket_logs']),2,'tickets'),chk('Application submissions',n(['applications']),1,'apps')),
 panel('Recent dashboard activity',...(S.audit.length?S.audit.map(x=>el('div',{class:'set'},el('b',{textContent:x.who+' '+x.what}),
 el('small',{textContent:new Date(x.t*1000).toLocaleString()}))):[el('p',{class:'empty',textContent:'Nothing yet. Changes made here show up in this list.'})]))]},
 logs(){return [head('Logs','Pick where each kind of log is posted. Leave one on Not set to turn it off.'),panel('',...chans(['mod_logs','member_logs','message_logs','server_logs']))]},
 sessions(){return [head('Server status','A live status message and online, sleeping or offline alerts.'),panel('',...chans(['status']))]},
-erlc(){return [head('Minecraft logs','Activity from your server.'),panel('',...chans(['mc_join','mc_chat','mc_death','mc_command','mc_modcall','whitelist']))]},
 roles(){return [head('Roles','Staff can use staff commands and review applications. The ping role is pinged when the server comes online.'),
 panel('',pick('Staff role','staff_role',S.roles,S.config.staff_role||'',1,'Can use staff commands'),
 pick('Server ping role','session_role',S.roles,S.config.session_role||'',1,'Pinged when the server comes online'))]},
