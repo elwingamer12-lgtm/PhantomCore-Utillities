@@ -111,14 +111,13 @@ aside,.top{background:var(--ink);color:#f4eadf}
 .nav{border:3px solid;border-color:#fff3 #0008 #0008 #fff3;background:#6b6b6b;color:#fff}
 .nav:hover{background:#7d7d7d}.nav.on{background:var(--blue);border-color:#fff #fff #fff #fff}
 .grp,.foot,.srv small,.foot a{color:#e3d2c1}
-@media(min-width:821px){
-.app{flex-direction:column}
-aside{position:static;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:16px 150px 16px 24px;border-bottom:14px solid var(--top)}
-.srv{width:auto;margin:0 14px 0 0}
-.nav{width:auto;padding:7px 12px}
-.grp{display:none}
-.foot{margin:0 0 0 auto;gap:14px;padding:0}
-main{width:100%;margin:0 auto;padding:32px 24px 70px}
+@media(max-width:820px){
+.top{position:fixed;top:auto;bottom:12px;left:12px;padding:0;background:none;border:0}
+.top b{display:none}
+.top button{background:var(--blue);padding:10px 16px}
+#theme{top:auto;bottom:12px;right:12px}
+#toast{bottom:76px;right:12px}
+main{padding-bottom:90px}
 }
 </style></head>
 <body><div class="box"><h1>Bot Dashboard</h1><p>Log in with Discord to manage the bot. Server admins only.</p>
@@ -218,14 +217,13 @@ aside,.top{background:var(--ink);color:#f4eadf}
 .nav{border:3px solid;border-color:#fff3 #0008 #0008 #fff3;background:#6b6b6b;color:#fff}
 .nav:hover{background:#7d7d7d}.nav.on{background:var(--blue);border-color:#fff #fff #fff #fff}
 .grp,.foot,.srv small,.foot a{color:#e3d2c1}
-@media(min-width:821px){
-.app{flex-direction:column}
-aside{position:static;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:16px 150px 16px 24px;border-bottom:14px solid var(--top)}
-.srv{width:auto;margin:0 14px 0 0}
-.nav{width:auto;padding:7px 12px}
-.grp{display:none}
-.foot{margin:0 0 0 auto;gap:14px;padding:0}
-main{width:100%;margin:0 auto;padding:32px 24px 70px}
+@media(max-width:820px){
+.top{position:fixed;top:auto;bottom:12px;left:12px;padding:0;background:none;border:0}
+.top b{display:none}
+.top button{background:var(--blue);padding:10px 16px}
+#theme{top:auto;bottom:12px;right:12px}
+#toast{bottom:76px;right:12px}
+main{padding-bottom:90px}
 }
 </style></head><body><button id="theme" type="button"></button><div id="root"></div><div id="toast" role="status"></div>
 <script>
